@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download Nyewo — Sewa Barang Sekampus UIGM</title>
-  <meta name="description" content="Unduh aplikasi resmi Nyewo untuk mahasiswa UIGM. Login praktis dengan Google atau email aktif, sewa harian kamera, toga, proyektor, dan perlengkapan kampus aman via QRIS.">
+  <title>Nyewo — Sewa Barang Sekampus UIGM | Download APK Resmi Android</title>
+  <meta name="description" content="Unduh APK Android resmi Nyewo (v1.1.0). Sewa harian kamera, toga wisuda, proyektor, dan alat outdoor sesama mahasiswa UIGM aman via QRIS dengan pembaruan otomatis.">
   <meta property="og:title" content="Nyewo — Sewa Barang Sekampus UIGM">
-  <meta property="og:description" content="Satu kampus, saling bantu. Unduh APK Android resmi Nyewo dengan dukungan pembaruan otomatis.">
+  <meta property="og:description" content="Satu kampus, saling bantu. Login praktis dengan Google atau email aktif, bayar aman via QRIS, dan pembaruan aplikasi otomatis.">
   <meta property="og:image" content="https://alvis1234syahril-svg.github.io/nyewo-app/icon.png">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0B1F3A">
@@ -16,237 +16,1345 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --navy:#0B1F3A;
-      --orange:#E86A1F;
-      --orange-dark:#CF5914;
-      --cream:#F7F6F2;
-      --slate:#4E5A6B;
-      --green:#1B6B44;
-      --line:rgba(11,31,58,.12);
+    :root {
+      --navy: #0B1F3A;
+      --navy-deep: #071528;
+      --orange: #E86A1F;
+      --orange-dark: #CF5914;
+      --orange-soft: #FDECE2;
+      --cream: #F7F6F2;
+      --white: #FFFFFF;
+      --slate: #4E5A6B;
+      --emerald: #1B6B44;
+      --emerald-soft: #E5F3EC;
+      --line: rgba(11, 31, 58, 0.11);
+      --line-strong: rgba(11, 31, 58, 0.18);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-sm: 0 6px 18px rgba(11, 31, 58, 0.06);
+      --shadow-md: 0 18px 42px rgba(11, 31, 58, 0.09);
+      --shadow-device: 0 34px 70px rgba(11, 31, 58, 0.22), 0 8px 20px rgba(11, 31, 58, 0.1);
     }
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{
-      font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
-      background-color:var(--cream);
-      background-image:radial-gradient(rgba(11,31,58,.08) 1.5px,transparent 1.5px);
-      background-size:28px 28px;
-      color:var(--navy);
-      min-height:100vh;
-      line-height:1.5;
-      -webkit-font-smoothing:antialiased;
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .topbar{
-      background:var(--navy);
-      color:#fff;
-      padding:12px 20px;
-      font-size:13px;
-      font-weight:700;
-      letter-spacing:.4px;
-      text-align:center;
+
+    html {
+      scroll-behavior: smooth;
     }
-    .topbar span{color:var(--orange);margin:0 8px}
-    main{
-      max-width:560px;
-      margin:0 auto;
-      padding:36px 20px 56px;
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 82% 8%, rgba(232, 106, 31, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 12% 24%, rgba(11, 31, 58, 0.05) 0%, transparent 38%),
+        radial-gradient(rgba(11, 31, 58, 0.075) 1.35px, transparent 1.35px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      color: var(--navy);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
     }
-    .card{
-      background:#fff;
-      border:1.5px solid var(--line);
-      border-radius:28px;
-      padding:36px 28px;
-      box-shadow:0 24px 60px rgba(11,31,58,.09);
-      text-align:center;
+
+    a {
+      color: inherit;
     }
-    .app-icon{
-      width:96px;
-      height:96px;
-      border-radius:24px;
-      box-shadow:0 16px 32px rgba(11,31,58,.2);
-      display:block;
-      margin:0 auto 20px;
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .badge{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      background:rgba(27,107,68,.1);
-      color:var(--green);
-      font-size:13px;
-      font-weight:700;
-      padding:6px 14px;
-      border-radius:999px;
-      margin-bottom:14px;
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(247, 246, 242, 0.84);
+      border-bottom: 1px solid var(--line);
     }
-    h1{
-      font-size:36px;
-      font-weight:800;
-      letter-spacing:-1.2px;
-      line-height:1.1;
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 68px;
     }
-    .tagline{
-      margin-top:10px;
-      font-size:16px;
-      color:var(--slate);
-      font-weight:500;
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.03em;
     }
-    .tagline strong{color:var(--orange);font-weight:700}
-    .btn{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:10px;
-      width:100%;
-      margin-top:26px;
-      padding:17px 22px;
-      border-radius:16px;
-      background:var(--orange);
-      color:#fff;
-      font-size:17px;
-      font-weight:800;
-      text-decoration:none;
-      box-shadow:0 14px 30px rgba(232,106,31,.3);
-      transition:transform .15s ease,background .15s ease;
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(11, 31, 58, 0.16);
     }
-    .btn:hover{background:var(--orange-dark);transform:translateY(-1px)}
-    .btn:active{transform:translateY(0)}
-    .meta{
-      margin-top:18px;
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:10px;
-      text-align:center;
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .meta div{
-      background:var(--cream);
-      border-radius:14px;
-      padding:10px 8px;
+
+    .version-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
     }
-    .meta dt{font-size:11px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.5px}
-    .meta dd{font-size:14px;font-weight:800;color:var(--navy);margin-top:2px}
-    .domain-pill{
-      margin-top:18px;
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      border:1.5px solid var(--line);
-      border-radius:999px;
-      padding:8px 16px;
-      font-size:13px;
-      font-weight:700;
-      color:var(--navy);
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--emerald);
+      position: relative;
+      flex: none;
     }
-    .domain-pill svg{flex:none;color:var(--orange)}
-    .steps{
-      margin-top:20px;
-      background:#fff;
-      border:1.5px solid var(--line);
-      border-radius:24px;
-      padding:24px;
+
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 999px;
+      background: rgba(27, 107, 68, 0.32);
+      animation: pulseRing 2.2s var(--ease-out) infinite;
     }
-    .steps h2{
-      font-size:17px;
-      font-weight:800;
-      margin-bottom:14px;
-      letter-spacing:-.3px;
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: transform 0.2s var(--ease-out), background 0.2s ease;
     }
-    .steps ol{
-      list-style:none;
-      counter-reset:step;
-      display:grid;
-      gap:12px;
+
+    .nav-cta:hover {
+      background: #132F55;
+      transform: translateY(-1px);
     }
-    .steps li{
-      counter-increment:step;
-      display:grid;
-      grid-template-columns:28px 1fr;
-      gap:12px;
-      align-items:start;
-      font-size:14px;
-      color:var(--slate);
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 64px;
     }
-    .steps li::before{
-      content:counter(step);
-      width:28px;
-      height:28px;
-      border-radius:999px;
-      background:var(--navy);
-      color:#fff;
-      font-size:13px;
-      font-weight:800;
-      display:grid;
-      place-items:center;
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 48px;
+      align-items: center;
     }
-    .steps strong{color:var(--navy)}
-    .checksum{
-      margin-top:16px;
-      padding:12px 14px;
-      border-radius:14px;
-      background:var(--cream);
-      font-size:11.5px;
-      color:var(--slate);
-      word-break:break-all;
-      text-align:left;
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
-    .checksum strong{display:block;color:var(--navy);margin-bottom:3px;font-size:12px}
-    .checksum code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}
-    footer{
-      margin-top:26px;
-      text-align:center;
-      font-size:12.5px;
-      color:var(--slate);
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(27, 107, 68, 0.18);
+      color: var(--emerald);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: enterUp 0.7s var(--ease-out) 0.05s forwards;
     }
-    @media (max-width:420px){
-      .card{padding:28px 20px}
-      h1{font-size:30px}
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.038em;
+      color: var(--navy);
+      max-width: 14ch;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: enterUp 0.75s var(--ease-out) 0.12s forwards;
+    }
+
+    .underline-wrap {
+      position: relative;
+      display: inline-block;
+      color: var(--orange);
+    }
+
+    .underline-svg {
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 100%;
+      height: 12px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .underline-path {
+      stroke: var(--orange);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 280;
+      stroke-dashoffset: 280;
+      animation: drawStroke 0.85s var(--ease-out) 0.55s forwards;
+    }
+
+    .hero-lead {
+      margin-top: 22px;
+      font-size: clamp(16px, 1.8vw, 18.5px);
+      color: var(--slate);
+      max-width: 50ch;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: enterUp 0.75s var(--ease-out) 0.22s forwards;
+    }
+
+    .cta-row {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: enterUp 0.75s var(--ease-out) 0.3s forwards;
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 26px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--orange) 0%, #F17B32 100%);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 16px 32px rgba(232, 106, 31, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.22s var(--ease-out), box-shadow 0.22s ease, background 0.2s ease;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -65%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+      transform: skewX(-22deg);
+      animation: specularSweep 4.2s var(--ease-out) 1.1s infinite;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 38px rgba(232, 106, 31, 0.34);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.985);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      padding: 0 20px;
+      border-radius: 16px;
+      background: var(--white);
+      border: 1.5px solid var(--line-strong);
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease-out), border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--navy);
+    }
+
+    .meta-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 470px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: enterUp 0.75s var(--ease-out) 0.38s forwards;
+    }
+
+    .meta-box {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .meta-box dt {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate);
+    }
+
+    .meta-box dd {
+      margin-top: 2px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    /* Interactive 3-Layer Phone Mockup */
+    .stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 10px;
+      perspective: 1100px;
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      animation: enterScale 0.9s var(--ease-out) 0.2s forwards;
+    }
+
+    .stage-halo {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(232, 106, 31, 0.2) 0%, rgba(11, 31, 58, 0.08) 55%, transparent 72%);
+      filter: blur(8px);
+      z-index: 0;
+      animation: breathe 6s ease-in-out infinite;
+    }
+
+    .phone-rig {
+      position: relative;
+      z-index: 1;
+      transform-style: preserve-3d;
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .phone-bezel {
+      position: relative;
+      width: 300px;
+      padding: 11px;
+      border-radius: 40px;
+      background: linear-gradient(155deg, #1A365D 0%, var(--navy) 52%, var(--navy-deep) 100%);
+      box-shadow: var(--shadow-device);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      overflow: hidden;
+    }
+
+    .phone-bezel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.16) 0%, transparent 32%, transparent 72%, rgba(255, 255, 255, 0.08) 100%);
+      pointer-events: none;
+      border-radius: 40px;
+    }
+
+    .phone-screen {
+      background: var(--cream);
+      border-radius: 30px;
+      padding: 14px 13px 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 72px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--navy-deep);
+      margin: 0 auto 2px;
+    }
+
+    .ui-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ui-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ui-brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+
+    .ui-brand span {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+
+    .ui-verified {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .ui-pills {
+      display: flex;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .ui-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      color: var(--slate);
+      white-space: nowrap;
+    }
+
+    .ui-pill.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .ui-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ui-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 9px;
+      box-shadow: 0 4px 10px rgba(11, 31, 58, 0.04);
+      animation: cardSlide 6s var(--ease-out) infinite;
+    }
+
+    .ui-item:nth-child(2) {
+      animation-delay: 0.25s;
+    }
+
+    .ui-item:nth-child(3) {
+      animation-delay: 0.5s;
+    }
+
+    .ui-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex: none;
+      color: var(--navy);
+    }
+
+    .ui-thumb.cam { background: var(--orange-soft); color: var(--orange-dark); }
+    .ui-thumb.toga { background: #E9EEF6; color: var(--navy); }
+    .ui-thumb.proj { background: var(--emerald-soft); color: var(--emerald); }
+
+    .ui-item-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ui-item-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ui-item-sub {
+      font-size: 10.5px;
+      color: var(--slate);
+      font-weight: 600;
+    }
+
+    .ui-price {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--orange-dark);
+      background: var(--orange-soft);
+      padding: 4px 8px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .ui-qris-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .ui-qris-badge {
+      background: var(--orange);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    /* Floating foreground depth chips */
+    .float-chip {
+      position: absolute;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 34px rgba(11, 31, 58, 0.14);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--navy);
+      pointer-events: none;
+    }
+
+    .float-chip.top {
+      top: 42px;
+      left: -28px;
+      animation: floatY 4.8s ease-in-out infinite;
+    }
+
+    .float-chip.bottom {
+      bottom: 54px;
+      right: -24px;
+      animation: floatY 5.4s ease-in-out 0.9s infinite;
+    }
+
+    .chip-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex: none;
+    }
+
+    .chip-icon.green { background: var(--emerald-soft); color: var(--emerald); }
+    .chip-icon.orange { background: var(--orange-soft); color: var(--orange-dark); }
+
+    /* Sections */
+    .section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange-dark);
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .bento-card {
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--line-strong);
+    }
+
+    .bento-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    .bento-card h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .bento-card p {
+      font-size: 13.5px;
+      color: var(--slate);
+      line-height: 1.55;
+    }
+
+    /* Install + Integrity 2-column grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel h3 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .steps-list {
+      list-style: none;
+      counter-reset: step;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .steps-list li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 14px;
+      align-items: start;
+      font-size: 14px;
+      color: var(--slate);
+    }
+
+    .steps-list li::before {
+      content: counter(step);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .steps-list strong {
+      color: var(--navy);
+    }
+
+    .release-kv {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kv-item {
+      background: var(--cream);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .kv-item span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate);
+    }
+
+    .kv-item strong {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .hash-box {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hash-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hash-top span {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--navy);
+    }
+
+    .copy-btn.copied {
+      background: var(--emerald-soft);
+      border-color: rgba(27, 107, 68, 0.35);
+      color: var(--emerald);
+    }
+
+    .hash-code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11.5px;
+      color: var(--slate);
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .feed-note {
+      font-size: 12.5px;
+      color: var(--slate);
+      margin-top: auto;
+    }
+
+    .feed-note a {
+      color: var(--orange-dark);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .feed-note a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 30px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .footer-brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes enterUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes enterScale {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes drawStroke {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.75; }
+      70% { transform: scale(2.1); opacity: 0; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    @keyframes specularSweep {
+      0% { left: -65%; }
+      38%, 100% { left: 135%; }
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    @keyframes cardSlide {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(3px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .hero-copy {
+        align-items: center;
+        text-align: center;
+      }
+      .hero h1 {
+        max-width: 16ch;
+      }
+      .cta-row {
+        justify-content: center;
+      }
+      .bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 32px 0 48px;
+      }
+      .version-chip {
+        display: none;
+      }
+      .bento {
+        grid-template-columns: 1fr;
+      }
+      .float-chip.top {
+        left: 0;
+        top: 12px;
+      }
+      .float-chip.bottom {
+        right: 0;
+        bottom: 18px;
+      }
+      .cta-row a {
+        width: 100%;
+      }
+      .panel {
+        padding: 22px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .status-pill, .hero h1, .hero-lead, .cta-row, .meta-strip, .stage, .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .underline-path {
+        stroke-dashoffset: 0 !important;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">NYEWO<span>&bull;</span>SEWA HARIAN<span>&bull;</span>KAMPUS UIGM<span>&bull;</span>AMAN VIA QRIS</div>
-  <main>
-    <section class="card">
-      <img class="app-icon" src="icon.png" alt="Ikon aplikasi Nyewo" width="96" height="96">
-      <div class="badge">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-        Rilis Resmi Android
-      </div>
-      <h1>Nyewo</h1>
-      <p class="tagline">Satu kampus, <strong>saling bantu.</strong> Sewa kamera, toga, proyektor, dan perlengkapan harian langsung dari sesama mahasiswa.</p>
-
-      <a class="btn" href="nyewo.apk" download="nyewo.apk">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        Download APK Android (v1.1.0)
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Nyewo">
+        <img src="icon.png" alt="Ikon aplikasi Nyewo" width="36" height="36">
+        <span>Nyewo</span>
       </a>
-
-      <dl class="meta">
-        <div><dt>Versi</dt><dd>1.1.0</dd></div>
-        <div><dt>Ukuran</dt><dd id="apk-size">97.0 MB</dd></div>
-        <div><dt>Platform</dt><dd>Android 8+</dd></div>
-      </dl>
-
-      <div class="domain-pill">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-        Login Google & Email Aktif · Pembaruan Otomatis
+      <div class="topbar-right">
+        <div class="version-chip">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Rilis v<span data-version-text>1.1.0</span></span>
+        </div>
+        <a class="nav-cta" href="nyewo.apk" download="nyewo.apk">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Unduh APK
+        </a>
       </div>
+    </div>
+  </header>
 
-      <div class="checksum">
-        <strong>Verifikasi integritas berkas (SHA-256)</strong>
-        <code id="apk-sha256">21ebfda0fe78d5028bc8b5b43ed4723b1f088f75758c15586aaeccf5e1029f32</code>
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Rilis Resmi Android &bull; Pembaruan Otomatis Aktif
+          </div>
+          <h1>
+            Sewa barang sekampus,
+            <span class="underline-wrap">
+              bayar per hari.
+              <svg class="underline-svg" viewBox="0 0 280 12" preserveAspectRatio="none" aria-hidden="true">
+                <path class="underline-path" d="M3 8 Q 140 2, 277 7" />
+              </svg>
+            </span>
+          </h1>
+          <p class="hero-lead">
+            Platform sewa harian sesama mahasiswa UIGM. Login praktis dengan Google atau email aktif, transaksi aman lewat QRIS, dan aplikasi otomatis siap diperbarui langsung dari HP.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn-primary" href="nyewo.apk" download="nyewo.apk">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download APK Android (v<span data-version-text>1.1.0</span>)
+            </a>
+            <a class="btn-secondary" href="#cara-pasang">
+              Cara Pasang
+            </a>
+          </div>
+
+          <dl class="meta-strip">
+            <div class="meta-box">
+              <dt>Versi</dt>
+              <dd data-version-text>1.1.0</dd>
+            </div>
+            <div class="meta-box">
+              <dt>Ukuran</dt>
+              <dd id="hero-size">97.0 MB</dd>
+            </div>
+            <div class="meta-box">
+              <dt>Minimal OS</dt>
+              <dd>Android 8+</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <div class="stage-halo"></div>
+
+          <div class="float-chip top">
+            <span class="chip-icon green">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <span>Login Google & Email Aktif</span>
+          </div>
+
+          <div class="phone-rig" id="phone-rig">
+            <div class="phone-bezel">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="ui-header">
+                  <div class="ui-brand">
+                    <img src="icon.png" alt="" width="28" height="28">
+                    <span>Nyewo</span>
+                  </div>
+                  <span class="ui-verified">Terverifikasi KTM</span>
+                </div>
+
+                <div class="ui-pills">
+                  <span class="ui-pill active">Semua</span>
+                  <span class="ui-pill">Kamera</span>
+                  <span class="ui-pill">Wisuda</span>
+                  <span class="ui-pill">Outdoor</span>
+                </div>
+
+                <div class="ui-cards">
+                  <div class="ui-item">
+                    <div class="ui-thumb cam">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+                    </div>
+                    <div class="ui-item-body">
+                      <div class="ui-item-title">Sony A6400 Kit</div>
+                      <div class="ui-item-sub">Ambil di Gedung A UIGM</div>
+                    </div>
+                    <span class="ui-price">Rp 50rb/hr</span>
+                  </div>
+
+                  <div class="ui-item">
+                    <div class="ui-thumb toga">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    </div>
+                    <div class="ui-item-body">
+                      <div class="ui-item-title">Set Toga Wisuda UIGM</div>
+                      <div class="ui-item-sub">Ukuran M &bull; Kondisi rapi</div>
+                    </div>
+                    <span class="ui-price">Rp 25rb/hr</span>
+                  </div>
+
+                  <div class="ui-item">
+                    <div class="ui-thumb proj">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="3"/><circle cx="16" cy="12" r="2.5"/><path d="M6 12h4"/></svg>
+                    </div>
+                    <div class="ui-item-body">
+                      <div class="ui-item-title">Proyektor Mini HD</div>
+                      <div class="ui-item-sub">Cocok sidang & presentasi</div>
+                    </div>
+                    <span class="ui-price">Rp 45rb/hr</span>
+                  </div>
+                </div>
+
+                <div class="ui-qris-bar">
+                  <span>Bayar aman via QRIS</span>
+                  <span class="ui-qris-badge">Instan</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-chip bottom">
+            <span class="chip-icon orange">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <span>Auto-Update APK Resmi</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="steps" aria-labelledby="install-title">
-      <h2 id="install-title">Cara pasang di Android</h2>
-      <ol>
-        <li>Tekan <strong>Download APK Android</strong> di atas. Jika browser menampilkan konfirmasi unduhan APK, pilih <strong>Tetap download</strong>.</li>
-        <li>Buka berkas <strong>nyewo.apk</strong> setelah selesai diunduh.</li>
-        <li>Jika diminta izin <strong>Instal aplikasi tidak dikenal</strong>, aktifkan izin untuk browser lalu tekan <strong>Instal</strong>.</li>
-      </ol>
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Kenapa Nyewo</span>
+          <h2>Dirancang aman untuk transaksi harian kampus.</h2>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card reveal">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+            </div>
+            <h3>Masuk Cepat &amp; Verifikasi KTM</h3>
+            <p>Masuk memakai Google atau email aktif, lalu lengkapi NIM satu kali untuk verifikasi sesama mahasiswa.</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="3"/><path d="M3 10h18"/></svg>
+            </div>
+            <h3>Bayar Aman via QRIS</h3>
+            <p>Kalender sewa mencegah jadwal bentrok dan pembayaran terkonfirmasi sebelum serah terima di kampus.</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+            </div>
+            <h3>Pembaruan Otomatis</h3>
+            <p>Cukup pasang APK ini satu kali. Rilis berikutnya dicek otomatis via Wi-Fi dengan verifikasi tanda tangan resmi.</p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3>Barang Nganggur Jadi Cuan</h3>
+            <p>Punya kamera, tenda, kalkulator, atau perlengkapan wisuda? Pasang di etalase dan tentukan tarif harianmu.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <footer>&copy; 2026 Nyewo &bull; Universitas Indo Global Mandiri</footer>
+    <section class="section" id="cara-pasang">
+      <div class="container split-grid">
+        <div class="panel reveal">
+          <h3>Cara pasang di Android</h3>
+          <ol class="steps-list">
+            <li>Tekan tombol <strong>Download APK Android</strong> di atas. Jika browser menampilkan konfirmasi berkas APK, pilih <strong>Tetap download</strong>.</li>
+            <li>Buka berkas <strong>nyewo.apk</strong> setelah selesai diunduh dari notifikasi atau pengelola file.</li>
+            <li>Jika diminta izin <strong>Instal aplikasi tidak dikenal</strong>, aktifkan izin untuk browser lalu ketuk <strong>Instal</strong>. Setelah terpasang, pembaruan selanjutnya bisa dicek langsung lewat menu <strong>Profil</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="panel reveal">
+          <h3>Verifikasi Integritas Rilis</h3>
+          <div class="release-kv">
+            <div class="kv-item">
+              <span>Versi</span>
+              <strong id="rel-version">v1.1.0</strong>
+            </div>
+            <div class="kv-item">
+              <span>Build</span>
+              <strong id="rel-code">2</strong>
+            </div>
+            <div class="kv-item">
+              <span>Ukuran</span>
+              <strong id="rel-size">97.0 MB</strong>
+            </div>
+          </div>
+
+          <div class="hash-box">
+            <div class="hash-top">
+              <span>SHA-256 Checksum Resmi</span>
+              <button class="copy-btn" type="button" id="copy-sha-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span id="copy-sha-label">Salin SHA-256</span>
+              </button>
+            </div>
+            <code class="hash-code" id="apk-sha256">21ebfda0fe78d5028bc8b5b43ed4723b1f088f75758c15586aaeccf5e1029f32</code>
+          </div>
+
+          <p class="feed-note">
+            Paket aplikasi: <code>id.nyewo.app</code> &bull; Feed pembaruan otomatis:
+            <a href="latest.json" target="_blank" rel="noopener">latest.json</a>
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="icon.png" alt="" width="28" height="28">
+        <span>Nyewo</span>
+      </div>
+      <div>&copy; 2026 Nyewo &bull; Universitas Indo Global Mandiri, Palembang</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Scroll reveal
+      const reveals = document.querySelectorAll('.reveal');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        reveals.forEach(function (el) { el.classList.add('visible'); });
+      } else {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry, idx) {
+            if (!entry.isIntersecting) return;
+            entry.target.style.transitionDelay = Math.min(idx * 60, 180) + 'ms';
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.14 });
+        reveals.forEach(function (el) { observer.observe(el); });
+      }
+
+      // Subtle 3D tilt on desktop hover
+      const phoneRig = document.getElementById('phone-rig');
+      const stage = document.querySelector('.stage');
+      if (!reducedMotion && phoneRig && stage && window.matchMedia('(pointer: fine)').matches) {
+        stage.addEventListener('mousemove', function (e) {
+          const rect = stage.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          phoneRig.style.transform =
+            'rotateY(' + (x * 10).toFixed(2) + 'deg) rotateX(' + (-y * 8).toFixed(2) + 'deg)';
+        });
+        stage.addEventListener('mouseleave', function () {
+          phoneRig.style.transform = 'rotateY(0deg) rotateX(0deg)';
+        });
+      }
+
+      // Copy SHA-256 button
+      const copyBtn = document.getElementById('copy-sha-btn');
+      const copyLabel = document.getElementById('copy-sha-label');
+      const hashEl = document.getElementById('apk-sha256');
+      if (copyBtn && copyLabel && hashEl) {
+        copyBtn.addEventListener('click', async function () {
+          const text = hashEl.textContent.trim();
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const input = document.createElement('textarea');
+            input.value = text;
+            input.setAttribute('readonly', '');
+            input.style.position = 'absolute';
+            input.style.left = '-9999px';
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+          }
+          copyBtn.classList.add('copied');
+          copyLabel.textContent = 'Tersalin';
+          setTimeout(function () {
+            copyBtn.classList.remove('copied');
+            copyLabel.textContent = 'Salin SHA-256';
+          }, 2000);
+        });
+      }
+
+      // Hydrate latest release info dynamically from latest.json
+      fetch('latest.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (!data || data.package !== 'id.nyewo.app') return;
+          if (data.versionName) {
+            document.querySelectorAll('[data-version-text]').forEach(function (el) {
+              el.textContent = data.versionName;
+            });
+            const relVer = document.getElementById('rel-version');
+            if (relVer) relVer.textContent = 'v' + data.versionName;
+          }
+          if (data.versionCode) {
+            const relCode = document.getElementById('rel-code');
+            if (relCode) relCode.textContent = String(data.versionCode);
+          }
+          if (data.bytes) {
+            const mb = (data.bytes / (1024 * 1024)).toFixed(1) + ' MB';
+            const heroSize = document.getElementById('hero-size');
+            const relSize = document.getElementById('rel-size');
+            if (heroSize) heroSize.textContent = mb;
+            if (relSize) relSize.textContent = mb;
+          }
+          if (data.sha256 && hashEl) {
+            hashEl.textContent = data.sha256;
+          }
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>
